@@ -87,10 +87,8 @@ class MainActivity : AppCompatActivity() {
         val keyPair = generateKeyPair()
         val privateParameters = keyPair.private as X25519PrivateKeyParameters
         val publicParameters = keyPair.public as X25519PublicKeyParameters
-        val privateBytes = ByteArray(privateParameters.encodedLength())
-        privateParameters.encode(privateBytes, 0)
-        val publicBytes = ByteArray(publicParameters.encodedLength())
-        publicParameters.encode(publicBytes, 0)
+        val privateBytes = privateParameters.encoded
+        val publicBytes = publicParameters.encoded
         val privateKey = Base64.getEncoder().encodeToString(privateBytes)
         val publicKey = Base64.getEncoder().encodeToString(publicBytes)
 
